@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember GP — kart racing</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="hud-position"><span class="pos-num">8</span><span class="pos-of">/8</span></div>
+    <div id="hud-lap">LAP 1/3</div>
+    <ul id="hud-standings"></ul>
+  </div>
+  <div id="hud-top-right">
+    <div id="hud-time">0:00.0</div>
+    <div id="hud-best">BEST --:--.-</div>
+    <canvas id="hud-minimap" width="168" height="168"></canvas>
+  </div>
+  <div id="hud-bottom-left">
+    <div id="hud-item">·</div>
+    <div id="hud-item-label">NO ITEM</div>
+    <div id="hud-item-hint">SPACE / E to use</div>
+  </div>
+  <div id="hud-bottom-right">
+    <div id="hud-speed-wrap"><span id="hud-speed">0</span><span class="unit">km/h</span></div>
+    <div id="hud-drift"><div id="hud-drift-fill"></div><span>DRIFT</span></div>
+  </div>
+  <div id="hud-announce"></div>
+  <div id="hud-wrong">⚠ WRONG WAY</div>
+  <div id="hud-perf" class="hidden"></div>
+</div>
+
+<div id="title-screen">
+  <div class="title-card">
+    <div class="title-kicker">8 KARTS · 3 LAPS · ITEMS ON</div>
+    <h1>EMBER<span>GP</span></h1>
+    <p class="title-sub">Drift the hairpins, charge the mini-turbo, and
+      slingshot past seven rivals. Leaders get peels and bubbles.
+      Last place gets the comet.</p>
+    <div class="track-picker" id="track-picker"></div>
+    <button id="start-button">🏁 START RACE</button>
+    <div class="controls-grid">
+      <div><kbd>W</kbd><kbd>↑</kbd> accelerate</div>
+      <div><kbd>A</kbd><kbd>D</kbd> steer</div>
+      <div><kbd>SHIFT</kbd> drift (release = turbo)</div>
+      <div><kbd>SPACE</kbd> use item</div>
+      <div><kbd>S</kbd> brake / reverse</div>
+      <div><kbd>R</kbd> reset to track</div>
+      <div><kbd>P</kbd> pause</div>
+      <div><kbd>M</kbd> mute</div>
+    </div>
+    <p class="title-tip">Tip: the dirt <b>Cinder Cut</b> skips the kink —
+      if you dare. Boost pads are faster than pride.</p>
+  </div>
+</div>
+
+<div id="pause-screen" class="hidden">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button id="resume-button">RESUME</button>
+    <button id="restart-button" class="ghost">RESTART RACE</button>
+    <button id="quit-button" class="ghost">QUIT TO TITLE</button>
+  </div>
+</div>
+
+<div id="finish-screen" class="hidden">
+  <div class="panel">
+    <div class="title-kicker" id="finish-kicker">RACE COMPLETE</div>
+    <h2 id="finish-headline">YOU WIN!</h2>
+    <ol id="finish-results"></ol>
+    <button id="again-button">🏁 RACE AGAIN</button>
+    <button id="finish-title-button" class="ghost">TITLE</button>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
